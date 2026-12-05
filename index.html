@@ -1,239 +1,180 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roro Store Pro</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    body {
-      background-color: #fdf2f7;
-      color: #333;
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, #d63384, #b8256d);
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 28px;
-      font-weight: bold;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .container {
-      max-width: 600px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
-    .product-card {
-      background: white;
-      border-radius: 16px;
-      padding: 25px 20px;
-      margin-bottom: 20px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-    .product-card h2 {
-      font-size: 24px;
-      color: #222;
-      margin-bottom: 10px;
-    }
-    .price {
-      font-size: 22px;
-      font-weight: bold;
-      color: #c23373;
-      margin-bottom: 18px;
-    }
-    .btn-add {
-      background-color: #c23373;
-      color: white;
-      border: none;
-      padding: 14px 35px;
-      font-size: 18px;
-      font-weight: bold;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-add:active {
-      transform: scale(0.96);
-    }
-    .cart-box, .contact-box {
-      background: white;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-    .cart-box h3 {
-      color: #c23373;
-      margin-bottom: 15px;
-      border-bottom: 1px solid #eee;
-      padding-bottom: 10px;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px dashed #eee;
-    }
-    .btn-remove {
-      background: #ff4d4d;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 10px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 20px;
-      font-weight: bold;
-      margin-top: 15px;
-      color: #222;
-    }
-    .btn-whatsapp {
-      display: block;
-      width: 100%;
-      background-color: #25D366;
-      color: white;
-      text-align: center;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      font-size: 18px;
-      font-weight: bold;
-      margin-top: 15px;
-      cursor: pointer;
-    }
-    .contact-box {
-      text-align: center;
-      font-size: 18px;
-    }
-    footer {
-      background-color: #c23373;
-      color: white;
-      text-align: center;
-      padding: 18px;
-      font-size: 16px;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roro Store Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#fdf2f7;color:#222;padding-bottom:60px}
+header{background:linear-gradient(135deg,#d63384,#9e245b);color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.logo{font-size:21px;font-weight:700}
+.h-btns{display:flex;gap:8px}
+.icon-btn{background:rgba(255,255,255,.2);border:0;color:#fff;padding:8px 12px;border-radius:10px;font-size:15px;cursor:pointer;position:relative}
+.badge{position:absolute;top:-5px;right:-5px;background:#ffeb3b;color:#000;font-size:11px;font-weight:700;padding:2px 6px;border-radius:50%}
+.hero{background:#fff;margin:15px;padding:18px;border-radius:16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.hero h1{color:#c23373;font-size:21px;margin-bottom:5px}
+.hero p{color:#666;font-size:13px;margin-bottom:12px}
+.search{width:100%;padding:10px 15px;border:1px solid #ddd;border-radius:25px;font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 15px 15px}
+.cat-btn{background:#fff;border:1px solid #c23373;color:#c23373;padding:7px 15px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.cat-btn.active{background:#c23373;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;padding:0 15px}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.p-img{width:100%;height:150px;object-fit:cover;background:#eee}
+.p-info{padding:10px;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between}
+.p-title{font-size:15px;font-weight:700;margin-bottom:3px}
+.p-desc{font-size:12px;color:#777;margin-bottom:8px}
+.price{font-size:16px;font-weight:700;color:#c23373}
+.old-p{font-size:12px;color:#999;text-decoration:line-through;margin-right:5px}
+.btn-add{width:100%;background:#c23373;color:#fff;border:0;padding:9px;border-radius:9px;font-weight:700;margin-top:8px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;overflow-y:auto;padding:12px}
+.m-box{background:#fff;max-width:480px;margin:15px auto;border-radius:16px;padding:18px;position:relative}
+.close{position:absolute;top:12px;left:12px;background:#eee;border:0;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.m-box h2{color:#c23373;margin-bottom:12px;font-size:19px}
+.c-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.q-btn{background:#eee;border:0;width:25px;height:25px;border-radius:5px;font-weight:700;cursor:pointer}
+.fg{margin-top:10px}
+.fg label{display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+.fg input,.fg select{width:100%;padding:9px;border:1px solid #ccc;border-radius:9px;font-size:14px}
+.sum{background:#fdf2f7;padding:10px;border-radius:10px;margin-top:12px;font-size:14px}
+.s-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.tot{font-weight:700;font-size:17px;color:#c23373;border-top:1px solid #e0c0d0;padding-top:6px}
+.btn-wa{width:100%;background:#25D366;color:#fff;border:0;padding:13px;border-radius:11px;font-size:16px;font-weight:700;margin-top:12px;cursor:pointer}
+.btn-del{background:#ff4d4d;color:#fff;border:0;padding:4px 8px;border-radius:5px;cursor:pointer}
+</style>
 </head>
 <body>
 
-  <header>Roro Store Pro</header>
-
-  <div class="container">
-    <!-- المنتج الأول -->
-    <div class="product-card">
-      <h2>عطر زهري فاخر</h2>
-      <div class="price">280 جنيه</div>
-      <button class="btn-add" onclick="addToCart('عطر زهري فاخر', 280)">أضف للسلة</button>
-    </div>
-
-    <!-- المنتج الثاني -->
-    <div class="product-card">
-      <h2>طقم إكسسوارات</h2>
-      <div class="price">150 جنيه</div>
-      <button class="btn-add" onclick="addToCart('طقم إكسسوارات', 150)">أضف للسلة</button>
-    </div>
-
-    <!-- سلة المشتريات -->
-    <div class="cart-box">
-      <h3>🛒 سلة المشتريات</h3>
-      <div id="cart-items">السلة فارغة حالياً</div>
-      <div class="total-row">
-        <span>الإجمالي:</span>
-        <span id="total-price">0 جنيه</span>
-      </div>
-      <button class="btn-whatsapp" onclick="orderWhatsApp()">إتمام الطلب عبر واتساب</button>
-    </div>
-
-    <!-- رسالة التواصل -->
-    <div class="contact-box">
-      للاستفسار والطلبات يسعدنا تواصلكم معنا في أي وقت 💌
-    </div>
+<header>
+  <div class="logo">Roro Store Pro</div>
+  <div class="h-btns">
+    <button class="icon-btn" onclick="openAdmin()">⚙️ الإدارة</button>
+    <button class="icon-btn" onclick="openCart()">🛒 السلة <span class="badge" id="cnt">0</span></button>
   </div>
+</header>
 
-  <footer>
-    جميع الحقوق محفوظة © Roro Store Pro
-  </footer>
+<div class="hero">
+  <h1>أهلاً بكِ في متجرنا ✨</h1>
+  <p>تشكيلة مختارة بأعلى جودة وتوصيل سريع لجميع المحافظات</p>
+  <input type="text" class="search" id="q" placeholder="ابحثي عن منتج..." onkeyup="draw()">
+</div>
 
-  <script>
-    let cart = [];
+<div class="cats">
+  <button class="cat-btn active" onclick="setCat('الكل',this)">الكل</button>
+  <button class="cat-btn" onclick="setCat('عطور',this)">عطور</button>
+  <button class="cat-btn" onclick="setCat('إكسسوارات',this)">إكسسوارات</button>
+  <button class="cat-btn" onclick="setCat('عروض',this)">عروض خاصة</button>
+</div>
 
-    function addToCart(name, price) {
-      let found = false;
-      for (let i = 0; i < cart.length; i++) {
-        if (cart[i].name === name) {
-          cart[i].quantity += 1;
-          found = true;
-          break;
-        }
-      }
-      if (!found) {
-        cart.push({ name: name, price: price, quantity: 1 });
-      }
-      updateCart();
-    }
+<div class="grid" id="grid"></div>
 
-    function removeItem(index) {
-      cart.splice(index, 1);
-      updateCart();
-    }
+<div class="modal" id="cartM">
+  <div class="m-box">
+    <button class="close" onclick="cls('cartM')">✕</button>
+    <h2>🛒 سلة المشتريات والطلب</h2>
+    <div id="c-list"></div>
+    <div class="fg"><label>الاسم بالكامل *</label><input id="cName" placeholder="اكتبي اسمك"></div>
+    <div class="fg"><label>رقم الموبايل (واتساب) *</label><input type="tel" id="cPhone" placeholder="010xxxxxxxx"></div>
+    <div class="fg"><label>المحافظة *</label>
+      <select id="cGov" onchange="drawCart()">
+        <option value="50">القاهرة والجيزة (شحن 50 ج.م)</option>
+        <option value="65">الإسكندرية والدلتا (شحن 65 ج.م)</option>
+        <option value="75">محافظات الصعيد (شحن 75 ج.م)</option>
+        <option value="90">باقي المحافظات (شحن 90 ج.م)</option>
+      </select>
+    </div>
+    <div class="fg"><label>العنوان بالتفصيل *</label><input id="cAddr" placeholder="المدينة - الشارع - رقم المنزل"></div>
+    <div class="sum">
+      <div class="s-row"><span>المنتجات:</span><span id="sub">0 ج.م</span></div>
+      <div class="s-row"><span>الشحن:</span><span id="shp">50 ج.م</span></div>
+      <div class="s-row tot"><span>الإجمالي:</span><span id="tot">0 ج.م</span></div>
+    </div>
+    <button class="btn-wa" onclick="sendWA()">إتمام الطلب عبر واتساب ✅</button>
+  </div>
+</div>
 
-    function updateCart() {
-      const box = document.getElementById('cart-items');
-      const totalBox = document.getElementById('total-price');
+<div class="modal" id="admM">
+  <div class="m-box">
+    <button class="close" onclick="cls('admM')">✕</button>
+    <h2>⚙️ لوحة تحكم التاجر</h2>
+    <div class="fg"><label>اسم المنتج</label><input id="nT"></div>
+    <div class="fg"><label>وصف قصير</label><input id="nD"></div>
+    <div class="fg"><label>القسم</label><select id="nC"><option>عطور</option><option>إكسسوارات</option><option>عروض</option></select></div>
+    <div class="fg"><label>السعر الحالي</label><input type="number" id="nP"></div>
+    <div class="fg"><label>السعر قبل الخصم</label><input type="number" id="nOP"></div>
+    <div class="fg"><label>رابط الصورة</label><input id="nI" placeholder="https://..."></div>
+    <button class="btn-add" onclick="addP()">+ إضافة المنتج</button>
+    <h3 style="margin:15px 0 8px;font-size:15px">المنتجات الحالية:</h3>
+    <div id="a-list"></div>
+  </div>
+</div>
 
-      if (cart.length === 0) {
-        box.innerHTML = 'السلة فارغة حالياً';
-        totalBox.innerText = '0 جنيه';
-        return;
-      }
+<script>
+const WA_PHONE = "01031516810";
 
-      let html = '';
-      let total = 0;
-      for (let i = 0; i < cart.length; i++) {
-        let itemTotal = cart[i].price * cart[i].quantity;
-        total += itemTotal;
-        html += `
-          <div class="cart-item">
-            <span>${cart[i].name} (${cart[i].quantity}) - <b>${itemTotal} جنيه</b></span>
-            <button class="btn-remove" onclick="removeItem(${i})">حذف</button>
-          </div>
-        `;
-      }
-      box.innerHTML = html;
-      totalBox.innerText = total + ' جنيه';
-    }
+const defP = [
+  {id:1,t:"عطر زهري فاخر",d:"ثبات يدوم 24 ساعة",c:"عطور",p:280,op:350,i:"https://unsplash.com"},
+  {id:2,t:"طقم إكسسوارات ذهبي",d:"سلسلة وخاتم مطلي ذهب",c:"إكسسوارات",p:150,op:200,i:"https://unsplash.com"},
+  {id:3,t:"بوكس الهدايا الملكي",d:"عطر + ساعة + إكسسوار",c:"عروض",p:450,op:600,i:"https://unsplash.com"},
+  {id:4,t:"ساعة يد نسائية",d:"تصميم كلاسيكي أنيق",c:"إكسسوارات",p:320,op:"",i:"https://unsplash.com"}
+];
+let prods = JSON.parse(localStorage.getItem('rp')) || defP;
+let cart = [], curCat = 'الكل';
 
-    function orderWhatsApp() {
-      if (cart.length === 0) {
-        alert('السلة فارغة! أضف منتجات أولاً.');
-        return;
-      }
-      let phone = "201000000000"; // ضعي رقم الواتساب هنا
-      let message = "مرحباً، أريد طلب المنتجات التالية من Roro Store Pro:\n";
-      let total = 0;
-      for (let i = 0; i < cart.length; i++) {
-        let itemTotal = cart[i].price * cart[i].quantity;
-        total += itemTotal;
-        message += `- ${cart[i].name} (الكمية: ${cart[i].quantity}) = ${itemTotal} جنيه\n`;
-      }
-      message += `\nالإجمالي: ${total} جنيه`;
-      window.open("https://wa.me" + phone + "?text=" + encodeURIComponent(message), "_blank");
-    }
-  </script>
-
+function draw(){
+  const g = document.getElementById('grid'), q = document.getElementById('q').value.toLowerCase();
+  g.innerHTML = '';
+  prods.filter(x => (curCat==='الكل'||x.c===curCat) && (x.t.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)))
+  .forEach(x => {
+    g.innerHTML += `<div class="card"><img src="${x.i}" class="p-img"><div class="p-info"><div><div class="p-title">${x.t}</div><div class="p-desc">${x.d}</div></div><div><span class="price">${x.p} ج.م</span>${x.op?`<span class="old-p">${x.op} ج.م</span>`:''}<button class="btn-add" onclick="toCart(${x.id})">أضف للسلة +</button></div></div></div>`;
+  });
+}
+function setCat(c,b){curCat=c;document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');draw();}
+function toCart(id){
+  let p = prods.find(x=>x.id===id), ex = cart.find(x=>x.id===id);
+  ex ? ex.qty++ : cart.push({...p,qty:1});
+  document.getElementById('cnt').innerText = cart.reduce((s,x)=>s+x.qty,0);
+  alert('تمت إضافة '+p.t+' للسلة 🛒');
+}
+function openCart(){drawCart();document.getElementById('cartM').style.display='block';}
+function drawCart(){
+  const l = document.getElementById('c-list'), shp = +document.getElementById('cGov').value;
+  document.getElementById('shp').innerText = shp+' ج.م';
+  if(!cart.length){l.innerHTML='<p style="text-align:center;color:#888;padding:10px">السلة فارغة</p>';document.getElementById('sub').innerText='0 ج.م';document.getElementById('tot').innerText='0 ج.م';return;}
+  let sub=0; l.innerHTML='';
+  cart.forEach((x,i)=>{sub+=x.p*x.qty;l.innerHTML+=`<div class="c-item"><div><b>${x.t}</b><br><span style="color:#c23373">${x.p*x.qty} ج.م</span></div><div><button class="q-btn" onclick="chg(${i},-1)">-</button> <b>${x.qty}</b> <button class="q-btn" onclick="chg(${i},1)">+</button></div></div>`;});
+  document.getElementById('sub').innerText = sub+' ج.م';
+  document.getElementById('tot').innerText = (sub+shp)+' ج.م';
+}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);document.getElementById('cnt').innerText=cart.reduce((s,x)=>s+x.qty,0);drawCart();}
+function sendWA(){
+  if(!cart.length)return alert('السلة فارغة!');
+  let n=document.getElementById('cName').value.trim(), ph=document.getElementById('cPhone').value.trim(), ad=document.getElementById('cAddr').value.trim(), g=document.getElementById('cGov'), shp=+g.value;
+  if(!n||!ph||!ad)return alert('أكملي بيانات التوصيل أولاً');
+  let m=`*طلب جديد من المتجر* 🛍️\n👤 الاسم: ${n}\n📱 الهاتف: ${ph}\n📍 المحافظة: ${g.options[g.selectedIndex].text}\n🏠 العنوان: ${ad}\n\n*الطلبات:*\n`, sub=0;
+  cart.forEach(x=>{let s=x.p*x.qty;sub+=s;m+=`- ${x.t} (${x.qty}) = ${s} ج.م\n`;});
+  m+=`\nالمنتجات: ${sub} ج.م\nالشحن: ${shp} ج.م\n*الإجمالي: ${sub+shp} ج.م*`;
+  window.open(`https://wa.me{WA_PHONE}?text=${encodeURIComponent(m)}`,'_blank');
+}
+function openAdmin(){
+  if(prompt('كلمة سر الإدارة (1234):')==='1234'){drawAdm();document.getElementById('admM').style.display='block';}
+}
+function drawAdm(){
+  const l=document.getElementById('a-list');l.innerHTML='';
+  prods.forEach((x,i)=>l.innerHTML+=`<div class="c-item"><span>${x.t} (${x.p} ج.م)</span><button class="btn-del" onclick="delP(${i})">حذف</button></div>`);
+}
+function addP(){
+  let t=document.getElementById('nT').value.trim(), d=document.getElementById('nD').value.trim(), c=document.getElementById('nC').value, p=+document.getElementById('nP').value, op=document.getElementById('nOP').value, i=document.getElementById('nI').value.trim();
+  if(!t||!p)return alert('اكتبي الاسم والسعر');
+  prods.push({id:Date.now(),t,d,c,p,op,i:i||'https://unsplash.com'});
+  localStorage.setItem('rp',JSON.stringify(prods));draw();drawAdm();alert('تمت الإضافة ✅');
+}
+function delP(i){prods.splice(i,1);localStorage.setItem('rp',JSON.stringify(prods));draw();drawAdm();}
+function cls(id){document.getElementById(id).style.display='none';}
+draw();
+</script>
 </body>
 </html>
+
+
