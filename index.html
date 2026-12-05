@@ -57,7 +57,7 @@ header{background:linear-gradient(135deg,#d63384,#9e245b);color:#fff;padding:15p
 <div class="hero">
   <h1>أهلاً بكِ في متجرنا ✨</h1>
   <p>تشكيلة مختارة بأعلى جودة وتوصيل سريع لجميع المحافظات</p>
-  <input type="text" class="search" id="q" placeholder="ابحثي عن منتج..." onkeyup="draw()">
+  <input type="search" class="search" id="q" placeholder="ابحثي عن منتج..." oninput="draw()" onkeyup="draw()">
 </div>
 
 <div class="cats">
@@ -111,22 +111,30 @@ header{background:linear-gradient(135deg,#d63384,#9e245b);color:#fff;padding:15p
 </div>
 
 <script>
-const WA_PHONE = "01031516810";
+const WA_PHONE = "201031516810";
+const ADMIN_PASS = "1234";
 
 const defP = [
-  {id:1,t:"عطر زهري فاخر",d:"ثبات يدوم 24 ساعة",c:"عطور",p:280,op:350,i:"https://unsplash.com"},
-  {id:2,t:"طقم إكسسوارات ذهبي",d:"سلسلة وخاتم مطلي ذهب",c:"إكسسوارات",p:150,op:200,i:"https://unsplash.com"},
-  {id:3,t:"بوكس الهدايا الملكي",d:"عطر + ساعة + إكسسوار",c:"عروض",p:450,op:600,i:"https://unsplash.com"},
-  {id:4,t:"ساعة يد نسائية",d:"تصميم كلاسيكي أنيق",c:"إكسسوارات",p:320,op:"",i:"https://unsplash.com"}
+  {id:1,t:"عطر زهري فاخر",d:"ثبات يدوم طويلاً",c:"عطور",p:280,op:350,i:"https://pexels.com"},
+  {id:2,t:"طقم إكسسوارات ذهبي",d:"سلسلة وخاتم مطلي ذهب",c:"إكسسوارات",p:150,op:200,i:"https://pexels.com"},
+  {id:3,t:"بوكس الهدايا الملكي",d:"عطر + ساعة + إكسسوار",c:"عروض",p:450,op:600,i:"https://pexels.com"},
+  {id:4,t:"ساعة يد نسائية",d:"تصميم كلاسيكي أنيق",c:"إكسسوارات",p:320,op:"",i:"https://pexels.com"}
 ];
-let prods = JSON.parse(localStorage.getItem('rp')) || defP;
+let prods = JSON.parse(localStorage.getItem('rp_v4')) || defP;
 let cart = [], curCat = 'الكل';
 
+function norm(s){
+  return String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+}
 function draw(){
-  const g = document.getElementById('grid'), q = document.getElementById('q').value.toLowerCase();
+  const g = document.getElementById('grid'), q = norm(document.getElementById('q').value);
   g.innerHTML = '';
-  prods.filter(x => (curCat==='الكل'||x.c===curCat) && (x.t.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)))
-  .forEach(x => {
+  const list = prods.filter(x => (q !== '' || curCat === 'الكل' || x.c === curCat) && (norm(x.t).includes(q) || norm(x.d).includes(q) || norm(x.c).includes(q)));
+  if(!list.length){
+    g.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;padding:25px">لا توجد منتجات مطابقة لبحثك 🔍</p>';
+    return;
+  }
+  list.forEach(x => {
     g.innerHTML += `<div class="card"><img src="${x.i}" class="p-img"><div class="p-info"><div><div class="p-title">${x.t}</div><div class="p-desc">${x.d}</div></div><div><span class="price">${x.p} ج.م</span>${x.op?`<span class="old-p">${x.op} ج.م</span>`:''}<button class="btn-add" onclick="toCart(${x.id})">أضف للسلة +</button></div></div></div>`;
   });
 }
@@ -155,10 +163,16 @@ function sendWA(){
   let m=`*طلب جديد من المتجر* 🛍️\n👤 الاسم: ${n}\n📱 الهاتف: ${ph}\n📍 المحافظة: ${g.options[g.selectedIndex].text}\n🏠 العنوان: ${ad}\n\n*الطلبات:*\n`, sub=0;
   cart.forEach(x=>{let s=x.p*x.qty;sub+=s;m+=`- ${x.t} (${x.qty}) = ${s} ج.م\n`;});
   m+=`\nالمنتجات: ${sub} ج.م\nالشحن: ${shp} ج.م\n*الإجمالي: ${sub+shp} ج.م*`;
-  window.open(`https://wa.me{WA_PHONE}?text=${encodeURIComponent(m)}`,'_blank');
+  window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(m)}`,'_blank');
 }
 function openAdmin(){
-  if(prompt('كلمة سر الإدارة (1234):')==='1234'){drawAdm();document.getElementById('admM').style.display='block';}
+  let pass = prompt('كلمة سر الإدارة:');
+  if(pass === ADMIN_PASS){
+    drawAdm();
+    document.getElementById('admM').style.display='block';
+  } else if(pass !== null){
+    alert('كلمة السر غير صحيحة');
+  }
 }
 function drawAdm(){
   const l=document.getElementById('a-list');l.innerHTML='';
@@ -167,14 +181,15 @@ function drawAdm(){
 function addP(){
   let t=document.getElementById('nT').value.trim(), d=document.getElementById('nD').value.trim(), c=document.getElementById('nC').value, p=+document.getElementById('nP').value, op=document.getElementById('nOP').value, i=document.getElementById('nI').value.trim();
   if(!t||!p)return alert('اكتبي الاسم والسعر');
-  prods.push({id:Date.now(),t,d,c,p,op,i:i||'https://unsplash.com'});
-  localStorage.setItem('rp',JSON.stringify(prods));draw();drawAdm();alert('تمت الإضافة ✅');
+  prods.push({id:Date.now(),t,d,c,p,op,i:i||'https://pexels.com'});
+  localStorage.setItem('rp_v4',JSON.stringify(prods));draw();drawAdm();alert('تمت الإضافة ✅');
 }
-function delP(i){prods.splice(i,1);localStorage.setItem('rp',JSON.stringify(prods));draw();drawAdm();}
+function delP(i){prods.splice(i,1);localStorage.setItem('rp_v4',JSON.stringify(prods));draw();drawAdm();}
 function cls(id){document.getElementById(id).style.display='none';}
 draw();
 </script>
 </body>
 </html>
+
 
 
