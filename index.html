@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roro Store Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: #fdf2f7;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #d63384, #b8256d);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .product-card h2 {
+      font-size: 24px;
+      color: #222;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #c23373;
+      margin-bottom: 18px;
+    }
+    .btn-add {
+      background-color: #c23373;
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-add:active {
+      transform: scale(0.96);
+    }
+    .cart-box, .contact-box {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .cart-box h3 {
+      color: #c23373;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .btn-remove {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #222;
+    }
+    .btn-whatsapp {
+      display: block;
+      width: 100%;
+      background-color: #25D366;
+      color: white;
+      text-align: center;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    .contact-box {
+      text-align: center;
+      font-size: 18px;
+    }
+    footer {
+      background-color: #c23373;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      font-size: 16px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Roro Store Pro</header>
+
+  <div class="container">
+    <!-- المنتج الأول -->
+    <div class="product-card">
+      <h2>عطر زهري فاخر</h2>
+      <div class="price">280 جنيه</div>
+      <button class="btn-add" onclick="addToCart('عطر زهري فاخر', 280)">أضف للسلة</button>
+    </div>
+
+    <!-- المنتج الثاني -->
+    <div class="product-card">
+      <h2>طقم إكسسوارات</h2>
+      <div class="price">150 جنيه</div>
+      <button class="btn-add" onclick="addToCart('طقم إكسسوارات', 150)">أضف للسلة</button>
+    </div>
+
+    <!-- سلة المشتريات -->
+    <div class="cart-box">
+      <h3>🛒 سلة المشتريات</h3>
+      <div id="cart-items">السلة فارغة حالياً</div>
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <span id="total-price">0 جنيه</span>
+      </div>
+      <button class="btn-whatsapp" onclick="orderWhatsApp()">إتمام الطلب عبر واتساب</button>
+    </div>
+
+    <!-- رسالة التواصل -->
+    <div class="contact-box">
+      للاستفسار والطلبات يسعدنا تواصلكم معنا في أي وقت 💌
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © Roro Store Pro
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      let found = false;
+      for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) {
+          cart[i].quantity += 1;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        cart.push({ name: name, price: price, quantity: 1 });
+      }
+      updateCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const box = document.getElementById('cart-items');
+      const totalBox = document.getElementById('total-price');
+
+      if (cart.length === 0) {
+        box.innerHTML = 'السلة فارغة حالياً';
+        totalBox.innerText = '0 جنيه';
+        return;
+      }
+
+      let html = '';
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) {
+        let itemTotal = cart[i].price * cart[i].quantity;
+        total += itemTotal;
+        html += `
+          <div class="cart-item">
+            <span>${cart[i].name} (${cart[i].quantity}) - <b>${itemTotal} جنيه</b></span>
+            <button class="btn-remove" onclick="removeItem(${i})">حذف</button>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+      totalBox.innerText = total + ' جنيه';
+    }
+
+    function orderWhatsApp() {
+      if (cart.length === 0) {
+        alert('السلة فارغة! أضف منتجات أولاً.');
+        return;
+      }
+      let phone = "201000000000"; // ضعي رقم الواتساب هنا
+      let message = "مرحباً، أريد طلب المنتجات التالية من Roro Store Pro:\n";
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) {
+        let itemTotal = cart[i].price * cart[i].quantity;
+        total += itemTotal;
+        message += `- ${cart[i].name} (الكمية: ${cart[i].quantity}) = ${itemTotal} جنيه\n`;
+      }
+      message += `\nالإجمالي: ${total} جنيه`;
+      window.open("https://wa.me" + phone + "?text=" + encodeURIComponent(message), "_blank");
+    }
+  </script>
+
+</body>
+</html>
