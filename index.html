@@ -256,7 +256,13 @@ function sendWA(){
     m += `- ${x.t} (${x.qty} × ${x.p} ج.م) = ${s} ج.م\n`;
   });
   m += `\nالمنتجات: ${sub} ج.م\nالشحن: ${shp} ج.م\n*الإجمالي النهائي: ${sub + shp} ج.م*`;
-  window.open(`https://wa.me{WA_PHONE}?text=${encodeURIComponent(m)}`, '_blank');
+  window.open('https://whatsapp.com' + WA_PHONE + '&text=' + encodeURIComponent(m), '_blank');
+
+
+ 
+
+
+
 }
 
 function openAdmin(){
