@@ -256,7 +256,8 @@ function sendWA(){
     m += `- ${x.t} (${x.qty} × ${x.p} ج.م) = ${s} ج.م\n`;
   });
   m += `\nالمنتجات: ${sub} ج.م\nالشحن: ${shp} ج.م\n*الإجمالي النهائي: ${sub + shp} ج.م*`;
-  window.open('https:\x2F\x2Fwa.me\x2F' + WA_PHONE + '?text=' + encodeURIComponent(m), '_blank');
+  window.location.href = ['https:', '', 'wa.me', WA_PHONE].join('/') + '?text=' + encodeURIComponent(m);
+
 
 
 
